@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 style="text-align:center; color:white;">Attendance Report</h2>
+
+<div style="text-align:center;">
+  <button class="primary" onclick="loadData()">Load Report</button>
+</div>
+
+<table id="table">
+  <tr>
+    <th>Name</th>
+    <th>Roll No</th>
+    <th>Department</th>
+    <th>Date</th>
+    <th>Status</th>
+  </tr>
+</table>
+
+<script>
+async function loadData() {
+  const res = await fetch("http://localhost:5000/report");
+  const data = await res.json();
+
+  const table = document.getElementById("table");
+
+  table.innerHTML = `
+    <tr>
+      <th>Name</th>
+      <th>Roll No</th>
+      <th>Department</th>
+      <th>Date</th>
+      <th>Status</th>
+    </tr>
+  `;
+
+  data.forEach(row => {
+    const tr = document.createElement("tr");
+
+    tr.innerHTML = `
+      <td>${row.name}</td>
+      <td>${row.roll_no}</td>
+      <td>${row.department}</td>
+      <td>${row.date}</td>
+      <td>${row.status}</td>
+    `;
+
+    table.appendChild(tr);
+  });
+}
+</script>
+
+</body>
+</html>

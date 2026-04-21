@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+    <h2>Student Login</h2>
+
+    <input id="roll" placeholder="Roll No">
+    <input id="pass" type="password" placeholder="Password">
+
+    <button class="primary" onclick="login()">Login</button>
+  </div>
+</div>
+
+<script>
+async function login() {
+  const roll_no = document.getElementById("roll").value;
+  const password = document.getElementById("pass").value;
+
+  const res = await fetch("http://localhost:5000/login", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ roll_no, password })
+  });
+
+  if (!res.ok) {
+    alert("Invalid login");
+    return;
+  }
+
+  const data = await res.json();
+  localStorage.setItem("student", JSON.stringify(data));
+  window.location.href = "student.html";
+}
+</script>
+
+</body>
+</html>
